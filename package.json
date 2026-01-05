@@ -1,0 +1,42 @@
+{
+  "name": "opencode-ntfy",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that sends push notifications via ntfy.sh when permission is needed, generation completes, or errors occur",
+  "author": "stephanvs",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stephanvs/opencode-ntfy.git"
+  },
+  "homepage": "https://github.com/stephanvs/opencode-ntfy#readme",
+  "bugs": {
+    "url": "https://github.com/stephanvs/opencode-ntfy/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node",
+    "prepublishOnly": "bun run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "ntfy",
+    "notifications",
+    "push-notifications",
+    "alerts"
+  ],
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.0.224",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.0.0"
+  }
+}
