@@ -190,8 +190,13 @@ export const NtfyNotifyPlugin: Plugin = async ({ client, directory, project }) =
 
         case "permission.asked":
           if (config.events.permission) {
+            const { permission, patterns } = event.properties as {
+              permission: string
+              patterns: string[]
+            }
+            const patternsText = patterns.length > 0 ? patterns.join(", ") : "unknown"
             await notify({
-              message: `Permission required\n${directory}`,
+              message: `${permission}: ${patternsText}\n${directory}`,
               title: `${projectName}: Permission needed`,
               priority: Math.min(config.priority + 1, 5),
               tags: ["warning", "lock", "opencode"],
