@@ -108,9 +108,9 @@ function loadConfig(): LoadConfigResult {
   }
 }
 
-export const NtfyNotifyPlugin: Plugin = async ({ client, directory }) => {
+export const NtfyNotifyPlugin: Plugin = async ({ client, directory, project }) => {
   const { config, warning } = loadConfig()
-  const projectName = directory.split("/").pop() || "unknown"
+  const projectName = project?.name || directory.split("/").pop() || "unknown"
 
   const log = async (level: "warn" | "error", message: string) => {
     await client.app.log({
@@ -169,47 +169,35 @@ export const NtfyNotifyPlugin: Plugin = async ({ client, directory }) => {
         case "session.idle":
           if (config.events.idle) {
             await notify({
-              message: "Agent finished and needs input",
-              title: `${projectName}: Waiting for input`,
+              message: `Agent finished and needs input\n${directory}`,
+              title: `${projectName}: Agent finished`,
               priority: config.priority,
               tags: ["speech_balloon", "opencode"],
             })
           }
           break
 
-        case "permission.updated": {
-          if (config.events.permission) {
-            await notify({
-              message: "Permission required",
-              title: `${projectName}: Permission needed`,
-              priority: Math.min(config.priority + 1, 5),
-              tags: ["warning", "lock", "opencode"],
-            })
-          }
-          break
-        }
-
         case "session.error":
           if (config.events.error) {
             await notify({
-              message: "An error occurred in the session",
+              message: `An error occurred in the session\n${directory}`,
               title: `${projectName}: Error`,
               priority: 5,
               tags: ["rotating_light", "x", "opencode"],
             })
           }
           break
-      }
-    },
 
-    "permission.ask": async () => {
-      if (config.events.permission) {
-        await notify({
-          message: "Permission required",
-          title: `${projectName}: Permission needed`,
-          priority: Math.min(config.priority + 1, 5),
-          tags: ["warning", "lock", "opencode"],
-        })
+        case "permission.asked":
+          if (config.events.permission) {
+            await notify({
+              message: `Permission required\n${directory}`,
+              title: `${projectName}: Permission needed`,
+              priority: Math.min(config.priority + 1, 5),
+              tags: ["warning", "lock", "opencode"],
+            })
+          }
+          break
       }
     },
   }
