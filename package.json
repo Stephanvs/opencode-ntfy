@@ -9,11 +9,11 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stephanvs/opencode-ntfy.git"
+    "url": "git+https://github.com/Stephanvs/opencode-ntfy.git"
   },
-  "homepage": "https://github.com/stephanvs/opencode-ntfy#readme",
+  "homepage": "https://github.com/Stephanvs/opencode-ntfy#readme",
   "bugs": {
-    "url": "https://github.com/stephanvs/opencode-ntfy/issues"
+    "url": "https://github.com/Stephanvs/opencode-ntfy/issues"
   },
   "files": [
     "dist"
